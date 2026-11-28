@@ -1,0 +1,12 @@
+services:
+  test-dockhand:
+    image: alpine:latest
+    container_name: test-dockhand
+    restart: unless-stopped
+    command: >
+      sh -c "while true; do
+        date >> /data/heartbeat.log;
+        sleep 30;
+      done"
+    volumes:
+      - /docker/volume/test-dockhand/data:/data
